@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, nix-darwin, ... }:
 {
   flake = {
     nixosConfigurations = {
@@ -12,6 +12,12 @@
           )
         ];
 
+      };
+    };
+    darwinConfigurations = {
+      vymac = nix-darwin.lib.darwinSystems {
+        modules = [
+        ];
       };
     };
   };
