@@ -14,11 +14,5 @@
 
       };
     };
-    darwinConfigurations = {
-      vymac = nix-darwin.lib.darwinSystems {
-        modules = [
-        ];
-      };
-    };
   };
 }

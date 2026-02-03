@@ -13,32 +13,20 @@
   };
 
   outputs =
-    inputs@{ flake-parts, nix-darwin, ... }:
-    flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [
-        ./nixos.nix
-        ./modules/flake-parts.nix
-      ];
-      systems = [
-        "x86_64-linux"
-        "aarch64-darwin"
-      ];
-      perSystem =
+    { self, ... }@inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [ "x86_64-linux" ];
+      imports = [ ./lib ];
+      flake =
+        { config, ... }:
         {
-          config,
-          self',
-          inputs',
-          pkgs,
-          system,
-          ...
-        }:
-        {
-        };
-      flake = {
-        # The usual flake attributes can be defined here, including system-
-        # agnostic ones like nixosModule and system-enumerating ones, although
-        # those are more easily expressed in perSystem.
+          nixosConfigurations = {
+            vynix = self.lib.mkLinuxSystem "x86_64-linux" [
 
-      };
+              ./configuration.nix
+            ] "25.11";
+          };
+        };
     };
+
 }
