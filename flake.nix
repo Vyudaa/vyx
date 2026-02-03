@@ -17,6 +17,7 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         ./nixos.nix
+        ./modules/flake-parts.nix
       ];
       systems = [
         "x86_64-linux"
